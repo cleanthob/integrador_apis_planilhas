@@ -1,0 +1,21 @@
+{
+    "apis": [
+        {
+            "name": "JSONPlaceholder",
+            "base_url": "https://jsonplaceholder.typicode.com/posts",
+            "method": "GET",
+            "params": {},
+            "headers": {},
+            "save_as": "posts"
+        },
+        {
+            "name": "Users",
+            "base_url": "https://jsonplaceholder.typicode.com/users",
+            "method": "GET",
+            "params": {},
+            "headers": {},
+            "save_as": "users"
+        }
+    ],
+    "output_path": "output/"
+}
