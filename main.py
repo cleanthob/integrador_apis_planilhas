@@ -25,10 +25,10 @@ if __name__ == "__main__":
         logger.critical("Falha ao carregar as configurações. Encerrando.")
         exit(1)
 
-    for api in config["apis"]:
-        os.makedirs(config["output_path"], exist_ok=True)
-        file_output = os.path.join(config["output_path"], f"{api['name']}.xlsx")
+    os.makedirs(config["output_path"], exist_ok=True)
 
+    for api in config["apis"]:
+        file_output = os.path.join(config["output_path"], f"{api['name']}.xlsx")
         logger.info(f"Coletando dados de {api['name']}...")
         data = fetch_data(api, logger)
 
@@ -40,5 +40,9 @@ if __name__ == "__main__":
             save_to_excel(df, file_output, logger)
         else:
             df = pd.DataFrame(data)
+            logger.warning(
+                f"Nenhuma transformação definida para {api['name']}. Salvando dados brutos."
+            )
+            save_to_excel(df, file_output, logger)
 
     logger.info("Execução concluída com sucesso!")
